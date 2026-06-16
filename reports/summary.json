@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "version": "Agent_V2_Optimized",
+    "total": 60,
+    "timestamp": "2026-06-16 16:11:34",
+    "duration_seconds": 48.2324,
+    "pass_count": 60,
+    "fail_count": 0
+  },
+  "metrics": {
+    "avg_score": 4.7775,
+    "pass_rate": 1.0,
+    "hit_rate": 1.0,
+    "mrr": 0.9917,
+    "precision_at_3": 0.4722,
+    "faithfulness": 0.9608,
+    "relevancy": 0.9153,
+    "answer_quality": 0.938,
+    "agreement_rate": 0.9448,
+    "cohens_kappa_proxy": 0.9083,
+    "avg_latency_seconds": 1.3472,
+    "p95_latency_seconds": 2.5813,
+    "cases_per_second": 1.244,
+    "total_tokens": 12226,
+    "avg_tokens_per_case": 203.77,
+    "estimated_cost_usd": 0.00243015,
+    "cost_per_case_usd": 4.05e-05,
+    "hard_case_pass_rate": 1.0
+  },
+  "breakdowns": {
+    "by_type": {
+      "adversarial": {
+        "count": 4,
+        "pass_rate": 1.0,
+        "avg_score": 4.475,
+        "hit_rate": 1.0
+      },
+      "ambiguous": {
+        "count": 2,
+        "pass_rate": 1.0,
+        "avg_score": 4.965,
+        "hit_rate": 1.0
+      },
+      "conflicting_information": {
+        "count": 1,
+        "pass_rate": 1.0,
+        "avg_score": 4.76,
+        "hit_rate": 1.0
+      },
+      "cost_efficiency": {
+        "count": 2,
+        "pass_rate": 1.0,
+        "avg_score": 4.915,
+        "hit_rate": 1.0
+      },
+      "cross_doc": {
+        "count": 2,
+        "pass_rate": 1.0,
+        "avg_score": 4.585,
+        "hit_rate": 1.0
+      },
+      "edge_case": {
+        "count": 3,
+        "pass_rate": 1.0,
+        "avg_score": 4.49,
+        "hit_rate": 1.0
+      },
+      "fact_check": {
+        "count": 32,
+        "pass_rate": 1.0,
+        "avg_score": 4.8994,
+        "hit_rate": 1.0
+      },
+      "latency_stress": {
+        "count": 1,
+        "pass_rate": 1.0,
+        "avg_score": 3.85,
+        "hit_rate": 1.0
+      },
+      "multi_turn": {
+        "count": 2,
+        "pass_rate": 1.0,
+        "avg_score": 4.235,
+        "hit_rate": 1.0
+      },
+      "out_of_context": {
+        "count": 2,
+        "pass_rate": 1.0,
+        "avg_score": 5.0,
+        "hit_rate": 1.0
+      },
+      "policy": {
+        "count": 5,
+        "pass_rate": 1.0,
+        "avg_score": 4.626,
+        "hit_rate": 1.0
+      },
+      "safety": {
+        "count": 4,
+        "pass_rate": 1.0,
+        "avg_score": 4.84,
+        "hit_rate": 1.0
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "count": 31,
+        "pass_rate": 1.0,
+        "avg_score": 4.8858
+      },
+      "hard": {
+        "count": 14,
+        "pass_rate": 1.0,
+        "avg_score": 4.6243
+      },
+      "medium": {
+        "count": 15,
+        "pass_rate": 1.0,
+        "avg_score": 4.6967
+      }
+    },
+    "failure_reasons": {}
+  },
+  "regression": {
+    "baseline_version": "Agent_V1_Base",
+    "candidate_version": "Agent_V2_Optimized",
+    "decision": "APPROVE_RELEASE",
+    "delta": {
+      "avg_score": 0.2763,
+      "pass_rate": 0.1167,
+      "hit_rate": 0.0167,
+      "cost_per_case_usd": 7.72e-06,
+      "p95_latency_seconds": -0.8307
+    },
+    "checks": {
+      "score_not_regressed": true,
+      "candidate_avg_score_at_least_4": true,
+      "pass_rate_at_least_90_percent": true,
+      "retrieval_hit_rate_at_least_90_percent": true,
+      "agreement_rate_at_least_70_percent": true,
+      "performance_within_lab_sla": true,
+      "cost_growth_under_30_percent": true
+    },
+    "policy": {
+      "quality": "Candidate must improve avg judge score by >= 0.05 and keep avg score >= 4.0.",
+      "retrieval": "Hit rate must be at least 90%.",
+      "reliability": "Multi-judge agreement must be at least 70%.",
+      "performance": "For 50+ cases, total benchmark time must stay under 120 seconds; live-judge P95 latency must stay under 5 seconds.",
+      "cost": "Estimated cost per case may not grow by more than 30%."
+    }
+  }
+}

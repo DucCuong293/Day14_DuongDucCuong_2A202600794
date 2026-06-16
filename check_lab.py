@@ -1,5 +1,9 @@
 import json
 import os
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 def validate_lab():
     print("🔍 Đang kiểm tra định dạng bài nộp...")
@@ -54,8 +58,33 @@ def validate_lab():
     else:
         print(f"⚠️ CẢNH BÁO: Thiếu Multi-Judge Metrics (agreement_rate).")
 
+    expert_fields = [
+        "mrr",
+        "faithfulness",
+        "relevancy",
+        "p95_latency_seconds",
+        "estimated_cost_usd",
+        "cost_per_case_usd",
+        "hard_case_pass_rate",
+    ]
+    missing_expert = [field for field in expert_fields if field not in metrics]
+    if missing_expert:
+        print(f"⚠️ CẢNH BÁO: Thiếu expert metrics: {', '.join(missing_expert)}")
+    else:
+        print("✅ Đã tìm thấy đầy đủ expert metrics (MRR, latency, cost, hard cases).")
+
+    if data["metadata"].get("total", 0) >= 50:
+        print("✅ Golden Dataset đạt yêu cầu 50+ cases.")
+    else:
+        print("⚠️ CẢNH BÁO: Dataset dưới 50 cases.")
+
     if data["metadata"].get("version"):
         print(f"✅ Đã tìm thấy thông tin phiên bản Agent (Regression Mode)")
+
+    if data.get("regression", {}).get("decision"):
+        print(f"✅ Release Gate: {data['regression']['decision']}")
+    else:
+        print("⚠️ CẢNH BÁO: Thiếu thông tin Release Gate regression.")
 
     print("\n🚀 Bài lab đã sẵn sàng để chấm điểm!")
 
